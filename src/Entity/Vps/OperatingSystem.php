@@ -56,6 +56,11 @@ class OperatingSystem extends AbstractEntity
     protected $isDefault = false;
 
     /**
+     * @var OperatingSystemAssets|null
+     */
+    protected $assets;
+
+    /**
      * @param mixed[] $valueArray
      */
     public function __construct(array $valueArray = [])
@@ -65,6 +70,11 @@ class OperatingSystem extends AbstractEntity
             $this->licenses[] = new LicenseProduct($license);
         }
         unset($valueArray['licenses']);
+        $assets = $valueArray['assets'] ?? null;
+        if ($assets !== null) {
+            $this->assets = new OperatingSystemAssets($assets);
+        }
+        unset($valueArray['assets']);
         parent::__construct($valueArray);
     }
 
@@ -121,5 +131,10 @@ class OperatingSystem extends AbstractEntity
     public function getIsDefault(): bool
     {
         return $this->isDefault;
+    }
+
+    public function getAssets(): ?OperatingSystemAssets
+    {
+        return $this->assets;
     }
 }
