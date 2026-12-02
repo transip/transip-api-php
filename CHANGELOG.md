@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+6.56.2
+-----
+* Add `assets` (`OperatingSystemAssets`) with the logo URLs to Vps `OperatingSystem`
+
 6.56.1
 -----
 * Fix missing array initialisations
