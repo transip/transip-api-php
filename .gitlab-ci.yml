@@ -10,6 +10,10 @@ stages:
 
 lint php-parallel-lint:
   stage: lint
+  image: ${PHP_IMAGE_PATH}:${PHP_VERSION_TAG}
+  parallel:
+    matrix:
+      - PHP_VERSION_TAG: ['8.2-composer', '8.5']
   before_script:
     - composer config --no-plugins allow-plugins.php-http/discovery true
     - composer install --prefer-dist --no-progress --no-interaction --optimize-autoloader

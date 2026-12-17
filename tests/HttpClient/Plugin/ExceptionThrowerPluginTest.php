@@ -36,7 +36,7 @@ final class ExceptionThrowerPluginTest extends TestCase
      */
     public function testExceptionThrowerWithRequest(
         ResponseInterface $response,
-        HttpBadResponseException $exception = null
+        ?HttpBadResponseException $exception = null
     ): void {
         $request = new Request('GET', 'https://api.transip.eu/v6');
         $promise = new HttpFulfilledPromise($response);
