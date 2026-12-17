@@ -1,5 +1,14 @@
 CHANGELOG
 =========
+6.57.0
+-----
+* Hydrate `Setting::$value` as `SettingValue` so `Setting::getValue()` works
+* Return `ResponseInterface` from `VpsRepository::stop()`, `VpsRepository::reset()` and `UpgradeRepository::upgrade()`
+* Add `availabilityZoneDisplayName` to `Vps` and `getInstallFields()` to `OperatingSystem`
+* Read API `isPreinstallableImage` field in `OperatingSystem::isPreinstallableImage()`
+* Return `int` from `Snapshot::getDiskSize()` and `Backup::getDiskSize()`
+* Make `$endTime` optional (default `'end'`) in `VpsRepository::cancel()` and add optional `$tags` filter to `VpsRepository::getSelection()`
+
 6.56.2
 -----
 * Add `assets` (`OperatingSystemAssets`) with the logo URLs to Vps `OperatingSystem`

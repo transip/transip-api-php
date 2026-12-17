@@ -35,4 +35,38 @@ class OperatingSystemTest extends TestCase
         $this->assertNull((new OperatingSystem(['name' => 'ubuntu-24.04', 'assets' => null]))->getAssets());
         $this->assertNull((new OperatingSystem(['name' => 'ubuntu-24.04']))->getAssets());
     }
+
+    public function testGetInstallFieldsReturnsApiFields(): void
+    {
+        $operatingSystem = new OperatingSystem([
+            'name'          => 'cpanel-alma8-latest',
+            'installFields' => ['hashedPassword', 'hostname'],
+        ]);
+
+        $this->assertSame(['hashedPassword', 'hostname'], $operatingSystem->getInstallFields());
+        $this->assertSame([], (new OperatingSystem(['name' => 'ubuntu-24.04']))->getInstallFields());
+    }
+
+    public function testIsPreinstallableImagePrefersApiFieldWithFallbackToInstallFlavours(): void
+    {
+        $fromApiTrue = new OperatingSystem([
+            'name'                  => 'ubuntu-24.04',
+            'isPreinstallableImage' => true,
+            'installFlavours'       => [],
+        ]);
+        $this->assertTrue($fromApiTrue->isPreinstallableImage());
+
+        $fromApiFalse = new OperatingSystem([
+            'name'                  => 'ubuntu-24.04',
+            'isPreinstallableImage' => false,
+            'installFlavours'       => [OperatingSystem::INSTALL_FLAVOUR_PREINSTALLABLE],
+        ]);
+        $this->assertFalse($fromApiFalse->isPreinstallableImage());
+
+        $fallbackFromFlavours = new OperatingSystem([
+            'name'            => 'ubuntu-24.04',
+            'installFlavours' => [OperatingSystem::INSTALL_FLAVOUR_PREINSTALLABLE],
+        ]);
+        $this->assertTrue($fallbackFromFlavours->isPreinstallableImage());
+    }
 }

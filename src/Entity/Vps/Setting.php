@@ -27,6 +27,20 @@ class Setting extends AbstractEntity
     public $value;
 
     /**
+     * @param mixed[] $valueArray
+     */
+    public function __construct(array $valueArray = [])
+    {
+        $value = $valueArray['value'] ?? null;
+        if (is_array($value)) {
+            $this->value = new SettingValue($value);
+            unset($valueArray['value']);
+        }
+
+        parent::__construct($valueArray);
+    }
+
+    /**
      * @return string
      */
     public function getName(): string

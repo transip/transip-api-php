@@ -46,6 +46,11 @@ class OperatingSystem extends AbstractEntity
     protected $licenses = [];
 
     /**
+     * @var bool|null
+     */
+    protected $isPreinstallableImage;
+
+    /**
      * @var string[]
      */
     protected $installFields = [];
@@ -94,6 +99,10 @@ class OperatingSystem extends AbstractEntity
      */
     public function isPreinstallableImage(): bool
     {
+        if ($this->isPreinstallableImage !== null) {
+            return (bool) $this->isPreinstallableImage;
+        }
+
         return in_array(self::INSTALL_FLAVOUR_PREINSTALLABLE, $this->getInstallFlavours(), true);
     }
 
@@ -126,6 +135,14 @@ class OperatingSystem extends AbstractEntity
     public function getLicenses(): array
     {
         return $this->licenses;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getInstallFields(): array
+    {
+        return $this->installFields;
     }
 
     public function getIsDefault(): bool

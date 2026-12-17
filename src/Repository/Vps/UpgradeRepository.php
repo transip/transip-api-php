@@ -2,6 +2,7 @@
 
 namespace Transip\Api\Library\Repository\Vps;
 
+use Psr\Http\Message\ResponseInterface;
 use Transip\Api\Library\Entity\Product;
 use Transip\Api\Library\Repository\ApiRepository;
 use Transip\Api\Library\Repository\VpsRepository;
@@ -36,9 +37,9 @@ class UpgradeRepository extends ApiRepository
         return $products;
     }
 
-    public function upgrade(string $vpsName, string $productName): void
+    public function upgrade(string $vpsName, string $productName): ResponseInterface
     {
         $parameters['productName'] = $productName;
-        $this->httpClient->post($this->getResourceUrl($vpsName), $parameters);
+        return $this->httpClient->post($this->getResourceUrl($vpsName), $parameters);
     }
 }
