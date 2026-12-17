@@ -22,7 +22,7 @@ class Snapshot extends AbstractEntity
     protected $dateTimeCreate;
 
     /**
-     * @var string $diskSize
+     * @var int $diskSize
      */
     protected $diskSize;
 
@@ -51,7 +51,7 @@ class Snapshot extends AbstractEntity
         return $this->dateTimeCreate;
     }
 
-    public function getDiskSize(): string
+    public function getDiskSize(): int
     {
         return $this->diskSize;
     }

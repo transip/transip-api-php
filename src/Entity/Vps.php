@@ -110,6 +110,11 @@ class Vps extends AbstractEntity
     protected $availabilityZone;
 
     /**
+     * @var string $availabilityZoneDisplayName
+     */
+    protected $availabilityZoneDisplayName;
+
+    /**
      * @var string[]
      */
     protected $tags = [];
@@ -222,6 +227,11 @@ class Vps extends AbstractEntity
     public function getAvailabilityZone(): string
     {
         return $this->availabilityZone;
+    }
+
+    public function getAvailabilityZoneDisplayName(): string
+    {
+        return $this->availabilityZoneDisplayName;
     }
 
     public function setDescription(string $description): Vps

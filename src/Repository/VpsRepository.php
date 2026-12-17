@@ -9,6 +9,9 @@ class VpsRepository extends ApiRepository
 {
     public const RESOURCE_NAME = 'vps';
 
+    public const CANCELLATION_TIME_END = 'end';
+    public const CANCELLATION_TIME_IMMEDIATELY = 'immediately';
+
     /**
      * @return Vps[]
      */
@@ -26,14 +29,18 @@ class VpsRepository extends ApiRepository
     }
 
     /**
-     * @param int $page
-     * @param int $itemsPerPage
+     * @param int      $page
+     * @param int      $itemsPerPage
+     * @param string[] $tags
      * @return Vps[]
      */
-    public function getSelection(int $page, int $itemsPerPage): array
+    public function getSelection(int $page, int $itemsPerPage, array $tags = []): array
     {
         $vpss      = [];
         $query     = ['pageSize' => $itemsPerPage, 'page' => $page];
+        if ($tags !== []) {
+            $query['tags'] = implode(',', $tags);
+        }
         $response  = $this->httpClient->get($this->getResourceUrl(), $query);
         $vpssArray = $this->getParameterFromResponse($response, 'vpss');
 
@@ -220,14 +227,14 @@ class VpsRepository extends ApiRepository
         return $this->httpClient->patch($this->getResourceUrl($vpsName), ['action' => 'start']);
     }
 
-    public function stop(string $vpsName): void
+    public function stop(string $vpsName): ResponseInterface
     {
-        $this->httpClient->patch($this->getResourceUrl($vpsName), ['action' => 'stop']);
+        return $this->httpClient->patch($this->getResourceUrl($vpsName), ['action' => 'stop']);
     }
 
-    public function reset(string $vpsName): void
+    public function reset(string $vpsName): ResponseInterface
     {
-        $this->httpClient->patch($this->getResourceUrl($vpsName), ['action' => 'reset']);
+        return $this->httpClient->patch($this->getResourceUrl($vpsName), ['action' => 'reset']);
     }
 
     public function handover(string $vpsName, string $targetCustomerName): void
@@ -239,7 +246,7 @@ class VpsRepository extends ApiRepository
         $this->httpClient->patch($this->getResourceUrl($vpsName), $parameters);
     }
 
-    public function cancel(string $vpsName, string $endTime): void
+    public function cancel(string $vpsName, string $endTime = self::CANCELLATION_TIME_END): void
     {
         $this->httpClient->delete($this->getResourceUrl($vpsName), ['endTime' => $endTime]);
     }
