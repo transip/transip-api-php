@@ -1,5 +1,9 @@
 CHANGELOG
 =========
+6.57.1
+-----
+* Add `ForwardingService::FORWARD_METHOD_FRAME` (`frame`) and deprecate `ForwardingService::FORWARD_METHOD_IFRAME`, the API now uses `frame` as forward method name
+
 6.57.0
 -----
 * Hydrate `Setting::$value` as `SettingValue` so `Setting::getValue()` works

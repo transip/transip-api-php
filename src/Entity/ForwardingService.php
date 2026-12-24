@@ -4,9 +4,14 @@ namespace Transip\Api\Library\Entity;
 
 class ForwardingService extends AbstractEntity
 {
-    public const FORWARD_METHOD_IFRAME            = 'iframe';
+    public const FORWARD_METHOD_FRAME             = 'frame';
     public const FORWARD_METHOD_LOCATION          = 'location';
     public const FORWARD_METHOD_MOVED_PERMANENTLY = 'movedPermanently';
+
+    /**
+     * @deprecated since version 6.57.1, use FORWARD_METHOD_FRAME instead
+     */
+    public const FORWARD_METHOD_IFRAME = 'iframe';
 
     public const SSL_STATUS_PENDING  = 'pending';
     public const SSL_STATUS_ACTIVE   = 'active';
@@ -127,7 +132,7 @@ class ForwardingService extends AbstractEntity
     }
 
     /**
-     * @param string|null $frameTitle only used when the forward method is iframe
+     * @param string|null $frameTitle only used when the forward method is frame
      */
     public function setFrameTitle(?string $frameTitle): void
     {
@@ -143,7 +148,7 @@ class ForwardingService extends AbstractEntity
     }
 
     /**
-     * @param string|null $frameIcon only used when the forward method is iframe
+     * @param string|null $frameIcon only used when the forward method is frame
      */
     public function setFrameIcon(?string $frameIcon): void
     {
