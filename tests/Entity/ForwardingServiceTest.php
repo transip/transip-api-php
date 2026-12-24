@@ -16,7 +16,7 @@ class ForwardingServiceTest extends TestCase
             'isBlocked'         => false,
             'isLocked'          => true,
             'forwardTo'         => 'https://www.example.com',
-            'forwardMethod'     => ForwardingService::FORWARD_METHOD_IFRAME,
+            'forwardMethod'     => ForwardingService::FORWARD_METHOD_FRAME,
             'frameTitle'        => 'Title',
             'frameIcon'         => 'https://www.example.com/favicon.ico',
             'forwardEverything' => true,
@@ -28,10 +28,16 @@ class ForwardingServiceTest extends TestCase
         $this->assertFalse($forwardingService->isBlocked());
         $this->assertTrue($forwardingService->isLocked());
         $this->assertSame('https://www.example.com', $forwardingService->getForwardTo());
-        $this->assertSame(ForwardingService::FORWARD_METHOD_IFRAME, $forwardingService->getForwardMethod());
+        $this->assertSame(ForwardingService::FORWARD_METHOD_FRAME, $forwardingService->getForwardMethod());
         $this->assertTrue($forwardingService->isForwardEverything());
         $this->assertFalse($forwardingService->isForwardSubdomains());
         $this->assertSame(ForwardingService::SSL_STATUS_ACTIVE, $forwardingService->getSslStatus());
+    }
+
+    public function testDeprecatedIframeConstantKeepsItsValue(): void
+    {
+        $this->assertSame('frame', ForwardingService::FORWARD_METHOD_FRAME);
+        $this->assertSame('iframe', ForwardingService::FORWARD_METHOD_IFRAME);
     }
 
     public function testIsLockedIsIncludedWhenTheEntityIsSerialized(): void
